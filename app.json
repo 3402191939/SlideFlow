@@ -1,5 +1,7 @@
 {
   "name": "SlideFlow",
+  "slug": "slideflow",
+  "version": "1.0.0",
   "tagline": "用自然语言生成可编辑的 PPT 演示文稿",
   "description": "输入主题、受众、页数和风格，SlideFlow 使用 Anna AI 生成演示文稿。你可以逐页预览、修改文字，并导出可编辑的 PPTX 文件。",
   "category": "productivity"
