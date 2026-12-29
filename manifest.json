@@ -1,10 +1,6 @@
 {
   "schema": 4,
-  "required_executas": [
-    {
-      "tool_id": "tool-dev-slideflow-ai"
-    }
-  ],
+  "required_executas": [],
   "tags": ["slideflow-ai"],
   "ui": {
     "bundle": {
