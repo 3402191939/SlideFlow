@@ -1,0 +1,2 @@
+[console_scripts]
+tool-dev-slideflow-ai = slideflow_ai_plugin:main

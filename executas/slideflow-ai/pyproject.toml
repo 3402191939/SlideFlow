@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tool-dev-slideflow-ai"
+version = "0.1.0"
+description = "Executa for the slideflow-ai Anna App"
+requires-python = ">=3.10"
+
+[project.scripts]
+"tool-dev-slideflow-ai" = "slideflow_ai_plugin:main"
+
+[tool.setuptools]
+py-modules = ["slideflow_ai_plugin"]

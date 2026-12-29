@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SlideFlow</title>
+
+    <!-- 页面样式 -->
+    <link rel="stylesheet" href="./style.css">
+
+    <!-- PPT 生成库 -->
+    <script src="./pptxgen.bundle.js"></script>
+
+    <!-- 应用主程序 -->
+    <script src="./app.js" type="module"></script>
+</head>
+
+<body>
+
+    <!-- 顶部导航栏 -->
+    <header class="navbar">
+
+        <div class="brand">
+            <div class="logo">S</div>
+            <span>SlideFlow</span>
+        </div>
+
+        <button
+            id="export-btn"
+            class="secondary-btn"
+            disabled
+        >
+            ↓ 下载 PPTX
+        </button>
+
+    </header>
+
+
+    <!-- 主体区域 -->
+    <main class="container">
+
+        <!-- 应用介绍 -->
+        <section class="intro">
+
+            <span class="badge">
+                POWERED BY ANNA AI
+            </span>
+
+            <h1>将你的想法变成PPT</h1>
+
+            <p>
+                描述主题、受众和风格，让 AI 帮你完成内容与排版。
+            </p>
+
+        </section>
+
+
+        <!-- 用户需求输入区域 -->
+        <section class="input-card">
+
+            <textarea
+                id="prompt-input"
+                maxlength="2000"
+                placeholder="例如：帮我制作一份关于人工智能发展趋势的 PPT，共 6 页，面向大学生，采用深蓝色科技风格，重点介绍大语言模型与 AI Agent。"
+            ></textarea>
+
+            <div class="input-footer">
+
+                <span id="char-count">
+                    0 / 2000
+                </span>
+
+                <div class="actions">
+
+                    <button
+                        id="demo-btn"
+                        class="secondary-btn"
+                    >
+                        查看示例
+                    </button>
+
+                    <button
+                        id="generate-btn"
+                        class="primary-btn"
+                        disabled
+                    >
+                        ✦ 生成 PPT
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 应用运行状态 -->
+        <p id="status" role="status">
+            正在连接 Anna...
+        </p>
+
+
+        <!-- PPT 预览区域，默认隐藏 -->
+        <section id="preview-section" hidden>
+
+            <!-- PPT 标题及总页数 -->
+            <div class="preview-header">
+
+                <h2 id="presentation-title">
+                    演示文稿
+                </h2>
+
+                <span id="page-count"></span>
+
+            </div>
+
+
+            <!-- PPT 画布 -->
+            <div id="slide-preview"></div>
+
+
+            <!-- PPT 文字编辑区域 -->
+            <div class="editor-card">
+
+                <div class="editor-header">
+
+                    <h3>编辑当前页面</h3>
+
+                    <button
+                        id="save-edit-btn"
+                        class="primary-btn"
+                        disabled
+                    >
+                        保存修改
+                    </button>
+
+                </div>
+
+
+                <!-- 编辑页面标题 -->
+                <div class="editor-field">
+
+                    <label for="edit-title">
+                        页面标题
+                    </label>
+
+                    <input
+                        type="text"
+                        id="edit-title"
+                        maxlength="100"
+                    >
+
+                </div>
+
+
+                <!-- 编辑页面正文或副标题 -->
+                <div class="editor-field">
+
+                    <label
+                        for="edit-content"
+                        id="edit-label"
+                    >
+                        页面内容
+                    </label>
+
+                    <textarea
+                        id="edit-content"
+                        rows="5"
+                        maxlength="1000"
+                    ></textarea>
+
+                </div>
+
+
+                <!-- 编辑状态提示 -->
+                <p id="edit-status" role="status"></p>
+
+            </div>
+
+
+            <!-- PPT 翻页控制区域 -->
+            <div class="navigation">
+
+                <button
+                    id="prev-btn"
+                    class="secondary-btn"
+                >
+                    ← 上一页
+                </button>
+
+                <span id="page-indicator"></span>
+
+                <button
+                    id="next-btn"
+                    class="secondary-btn"
+                >
+                    下一页 →
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

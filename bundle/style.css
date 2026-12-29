@@ -1,0 +1,661 @@
+/* ==============================
+   全局样式
+   ============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background: #f5f7fb;
+    color: #172033;
+
+    font-family:
+        "Segoe UI",
+        "Microsoft YaHei",
+        sans-serif;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==============================
+   顶部导航栏
+   ============================== */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 16px 5%;
+
+    background: white;
+
+    border-bottom: 1px solid #e5e9f0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.logo {
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    border-radius: 10px;
+}
+
+
+/* ==============================
+   主体布局
+   ============================== */
+
+.container {
+    width: min(92%, 960px);
+
+    margin: 0 auto;
+
+    padding: 45px 0;
+}
+
+.intro {
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+.badge {
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    background: #e9efff;
+    color: #365dcc;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+}
+
+.intro h1 {
+    margin: 16px 0 10px;
+
+    font-size: clamp(24px, 4vw, 38px);
+
+    letter-spacing: -1px;
+}
+
+.intro p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* ==============================
+   用户需求输入区域
+   ============================== */
+
+.input-card {
+    padding: 20px;
+
+    background: white;
+
+    border: 1px solid #dfe5ee;
+
+    border-radius: 18px;
+
+    box-shadow: 0 6px 24px rgba(30, 55, 100, 0.05);
+
+    transition: border-color 0.2s;
+}
+
+.input-card:focus-within {
+    border-color: #7c9cf6;
+
+    box-shadow: 0 6px 24px rgba(49, 94, 234, 0.08);
+}
+
+#prompt-input {
+    width: 100%;
+
+    min-height: 130px;
+
+    padding: 4px;
+
+    resize: vertical;
+
+    border: none;
+    outline: none;
+
+    color: #172033;
+
+    background: transparent;
+
+    font-family: inherit;
+    font-size: 16px;
+
+    line-height: 1.8;
+}
+
+#prompt-input::placeholder {
+    color: #94a3b8;
+}
+
+.input-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid #eef0f4;
+}
+
+#char-count {
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+
+/* ==============================
+   按钮通用样式
+   ============================== */
+
+button {
+    padding: 11px 18px;
+
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s,
+        border-color 0.2s,
+        transform 0.2s;
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+button:focus-visible {
+    outline: 3px solid #93b4ff;
+
+    outline-offset: 3px;
+}
+
+.primary-btn {
+    color: white;
+
+    background: #315eea;
+
+    border: 1px solid #315eea;
+}
+
+.primary-btn:hover:not(:disabled) {
+    background: #244bd0;
+
+    border-color: #244bd0;
+}
+
+.secondary-btn {
+    color: #334155;
+
+    background: white;
+
+    border: 1px solid #dce2eb;
+}
+
+.secondary-btn:hover:not(:disabled) {
+    background: #eef3ff;
+
+    border-color: #b5c7f5;
+}
+
+button:disabled {
+    opacity: 0.45;
+
+    cursor: not-allowed;
+}
+
+
+/* ==============================
+   应用运行状态
+   ============================== */
+
+#status {
+    margin: 18px 0;
+
+    text-align: center;
+
+    font-size: 14px;
+
+    color: #64748b;
+
+    overflow-wrap: anywhere;
+}
+
+#status.error {
+    color: #dc2626;
+}
+
+#status.success {
+    color: #15803d;
+}
+
+
+/* ==============================
+   PPT 预览区域
+   ============================== */
+
+#preview-section {
+    margin-top: 30px;
+}
+
+.preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    margin-bottom: 16px;
+}
+
+.preview-header h2 {
+    margin: 0;
+
+    font-size: 20px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+#page-count {
+    flex-shrink: 0;
+
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+
+/* ==============================
+   PPT 画布
+   ============================== */
+
+#slide-preview {
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    container-type: inline-size;
+
+    background: white;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow: 0 10px 35px rgba(15, 23, 42, 0.12);
+}
+
+
+/* ==============================
+   PPT 封面页和结束页
+   ============================== */
+
+.slide-cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 7%;
+
+    text-align: center;
+
+    overflow-wrap: anywhere;
+
+    overflow-y: auto;
+}
+
+.slide-cover h2 {
+    margin: 0;
+
+    font-size: 5.5cqw;
+    font-weight: 700;
+
+    line-height: 1.35;
+
+    color: white;
+}
+
+.slide-cover p {
+    margin: 3% 0 0;
+
+    font-size: 2.7cqw;
+
+    line-height: 1.6;
+
+    color: #e2e8f0;
+
+    white-space: pre-line;
+}
+
+
+/* ==============================
+   PPT 正文页
+   ============================== */
+
+.slide-content {
+    width: 100%;
+    height: 100%;
+
+    padding: 6% 8%;
+
+    overflow-y: auto;
+
+    overflow-wrap: anywhere;
+}
+
+.slide-content h2 {
+    margin: 0 0 5%;
+
+    font-size: 4cqw;
+    font-weight: 700;
+
+    line-height: 1.35;
+}
+
+.slide-content ul {
+    margin: 0;
+
+    padding-left: 4%;
+}
+
+.slide-content li {
+    margin-bottom: 3%;
+
+    font-size: 2.6cqw;
+
+    line-height: 1.6;
+}
+
+.slide-content li:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ==============================
+   PPT 文字编辑区域
+   ============================== */
+
+.editor-card {
+    margin-top: 24px;
+
+    padding: 24px;
+
+    background: white;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 16px;
+
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.editor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.editor-header h3 {
+    margin: 0;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    color: #172033;
+}
+
+.editor-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-bottom: 16px;
+}
+
+.editor-field label {
+    font-size: 14px;
+    font-weight: 500;
+
+    color: #475569;
+}
+
+.editor-field input,
+.editor-field textarea {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    border: 1px solid #dce3ed;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    background: #f8fafc;
+
+    color: #1e293b;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    line-height: 1.7;
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.editor-field textarea {
+    min-height: 110px;
+
+    resize: vertical;
+}
+
+.editor-field input:focus,
+.editor-field textarea:focus {
+    border-color: #315eea;
+
+    background: white;
+
+    box-shadow: 0 0 0 3px rgba(49, 94, 234, 0.08);
+}
+
+.editor-field input:disabled,
+.editor-field textarea:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+
+/* ==============================
+   编辑状态提示
+   ============================== */
+
+#edit-status {
+    min-height: 20px;
+
+    margin: 0;
+
+    font-size: 13px;
+
+    color: #15803d;
+}
+
+#edit-status.error {
+    color: #dc2626;
+}
+
+#edit-status.pending {
+    color: #b45309;
+}
+
+
+/* ==============================
+   PPT 翻页控制
+   ============================== */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 24px;
+
+    margin-top: 22px;
+}
+
+#page-indicator {
+    color: #64748b;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+
+/* ==============================
+   小窗口适配
+   ============================== */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 25px 0;
+    }
+
+    .navbar {
+        padding: 12px 4%;
+    }
+
+    .brand {
+        font-size: 19px;
+
+        gap: 8px;
+    }
+
+    .logo {
+        width: 32px;
+        height: 32px;
+    }
+
+    .intro {
+        margin-bottom: 22px;
+    }
+
+    .intro h1 {
+        font-size: 24px;
+    }
+
+    .intro p {
+        font-size: 13px;
+    }
+
+    .input-card {
+        padding: 14px;
+    }
+
+    #prompt-input {
+        min-height: 110px;
+
+        font-size: 14px;
+    }
+
+    button {
+        padding: 9px 12px;
+
+        font-size: 13px;
+    }
+
+    .preview-header h2 {
+        font-size: 17px;
+    }
+
+    .editor-card {
+        padding: 16px;
+    }
+
+    .editor-header h3 {
+        font-size: 15px;
+    }
+
+    .editor-field input,
+    .editor-field textarea {
+        font-size: 14px;
+
+        padding: 10px;
+    }
+
+    .navigation {
+        gap: 12px;
+    }
+
+}
